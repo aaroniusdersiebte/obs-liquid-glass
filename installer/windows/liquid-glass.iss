@@ -4,11 +4,11 @@
 ; the windows-build job in .github/workflows/build-project.yaml via ISCC.exe
 ; with /DMyAppVersion=<version> /DSourceDir=<release/<Config> path>.
 ;
-; DefaultDirName auto-detects the user's actual OBS Studio install directory
-; from the registry key OBS's own installer writes (HKLM\SOFTWARE\OBS Studio,
-; default value) -- falls back to {autopf}\obs-studio if that key is absent
-; (e.g. a portable OBS install). The user can still browse to a different
-; folder on the wizard's directory page.
+; OBS 34 laedt aus dem OBS-Programmordner keine Fremd-Plugins mehr. Installiert wird daher
+; nach %ProgramData%\obs-studio\plugins\obs-liquid-glass\{bin\64bit,data}. Portables OBS
+; ignoriert ProgramData: Zeigt der Nutzer auf einen Ordner mit bin\64bit\obs64.exe, wird wie
+; frueher in obs-plugins\64bit + data\obs-plugins\ installiert. Eine alte Kopie im
+; Programmordner (HKLM-Pfad) wird beim Installieren entfernt.
 
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.0"
@@ -28,11 +28,12 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
-DefaultDirName={code:GetOBSDir}
+DefaultDirName={commonappdata}\obs-studio\plugins\obs-liquid-glass
 DisableDirPage=no
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 DirExistsWarning=no
+UsePreviousAppDir=no
 OutputDir=.
 OutputBaseFilename=obs-liquid-glass-{#MyAppVersion}-windows-x64-setup
 Compression=lzma2
@@ -48,18 +49,48 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [Files]
-Source: "{#SourceDir}\obs-liquid-glass\bin\64bit\obs-liquid-glass.dll"; DestDir: "{app}\obs-plugins\64bit"; Flags: ignoreversion
-Source: "{#SourceDir}\obs-liquid-glass\data\*"; DestDir: "{app}\data\obs-plugins\obs-liquid-glass"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\obs-liquid-glass\bin\64bit\obs-liquid-glass.dll"; DestDir: "{code:BinDir}"; Flags: ignoreversion
+Source: "{#SourceDir}\obs-liquid-glass\data\*"; DestDir: "{code:DataDir}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[InstallDelete]
+; Alte Kopie im OBS-Programmordner (vor OBS 34)
+Type: files; Name: "{code:OldObsDir}\obs-plugins\64bit\obs-liquid-glass.dll"; Check: CleanOld
+Type: filesandordirs; Name: "{code:OldObsDir}\data\obs-plugins\obs-liquid-glass"; Check: CleanOld
 
 [Code]
-function GetOBSDir(Param: string): string;
+function IsPortableDir(Dir: string): Boolean;
+begin
+  Result := FileExists(Dir + '\bin\64bit\obs64.exe');
+end;
+
+function BinDir(Param: string): string;
+begin
+  if IsPortableDir(ExpandConstant('{app}')) then
+    Result := ExpandConstant('{app}\obs-plugins\64bit')
+  else
+    Result := ExpandConstant('{app}\bin\64bit');
+end;
+
+function DataDir(Param: string): string;
+begin
+  if IsPortableDir(ExpandConstant('{app}')) then
+    Result := ExpandConstant('{app}\data\obs-plugins\obs-liquid-glass')
+  else
+    Result := ExpandConstant('{app}\data');
+end;
+
+function OldObsDir(Param: string): string;
 var
   InstallDir: string;
 begin
   Result := ExpandConstant('{autopf}\obs-studio');
   if RegQueryStringValue(HKLM, 'SOFTWARE\OBS Studio', '', InstallDir) then
-  begin
     if DirExists(InstallDir) then
       Result := InstallDir;
-  end;
+end;
+
+{ Alte Kopie nur entfernen, wenn wir nicht selbst (portabel) dorthin installieren. }
+function CleanOld: Boolean;
+begin
+  Result := not IsPortableDir(ExpandConstant('{app}'));
 end;

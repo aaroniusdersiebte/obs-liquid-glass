@@ -64,13 +64,13 @@ unchanged).
 
 ## Installing a built plugin on Windows 11
 
-Copy the built `obs-liquid-glass.dll` (and the `data/` folder contents) into:
+OBS 34+ no longer loads third-party plugins from the OBS program folder. Copy the built
+`obs-liquid-glass.dll` into `bin\64bit\` and the `data/` folder contents into `data\` under:
 
 ```
-%ProgramFiles%\obs-studio\obs-plugins\64bit\
-%ProgramFiles%\obs-studio\data\obs-plugins\obs-liquid-glass\
+%ProgramData%\obs-studio\plugins\obs-liquid-glass\
 ```
 
-or, for a per-user install, into the equivalent path under
-`%APPDATA%\obs-studio\plugins\obs-liquid-glass\` (OBS ≥ 28 portable/user
-plugin layout: `bin/64bit/` + `data/`).
+(The installer does this and removes an old copy from the program folder. Portable OBS
+ignores ProgramData: choose the portable OBS folder in the installer, it then uses the
+classic `obs-plugins\64bit` + `data\obs-plugins\` layout.)
