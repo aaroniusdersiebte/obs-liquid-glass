@@ -1,4 +1,4 @@
-; Inno Setup script for Liquid Glass (obs-liquid-glass).
+; Inno Setup script for Glass Effect (obs-liquid-glass).
 ; Not part of the upstream obs-plugintemplate scaffold -- the template only
 ; zips the Windows build. This adds a real installer on top, invoked from
 ; the windows-build job in .github/workflows/build-project.yaml via ISCC.exe
@@ -17,7 +17,7 @@
   #define SourceDir "..\..\release\RelWithDebInfo"
 #endif
 
-#define MyAppName "Liquid Glass for OBS"
+#define MyAppName "Glass Effect for OBS"
 #define MyAppPublisher "Aaronius"
 #define MyAppURL "https://aaronius.com"
 

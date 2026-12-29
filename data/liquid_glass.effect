@@ -1,5 +1,5 @@
-// Liquid Glass filter for OBS
-// Apple "Liquid Glass" style panel: the panel's rounded-rect SDF is treated
+// Glass Effect filter for OBS
+// Glass style panel: the panel's rounded-rect SDF is treated
 // as a lens height-field. Its gradient gives a proper per-pixel surface
 // normal (not just "away from center"), which drives backdrop refraction,
 // chromatic aberration and a Blinn-Phong glossy sheen. A thin bright rim,

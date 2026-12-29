@@ -1,6 +1,6 @@
-# Liquid Glass for OBS
+# Glass Effect for OBS
 
-An OBS Studio video filter that renders an Apple "Liquid Glass" style panel:
+An OBS Studio video filter that renders a glass style panel:
 a rounded-rect glass surface with backdrop blur, edge refraction,
 chromatic aberration, a specular edge highlight and an optional animated
 shimmer. Apply it to a scene (or a source) to get a floating glass panel
@@ -16,7 +16,7 @@ simply uses the manual panel position below instead of doing nothing.
 ## Adding the filter
 
 1. Right-click a scene or source → **Filters**.
-2. Under **Effect Filters**, click **+** → **Liquid Glass**.
+2. Under **Effect Filters**, click **+** → **Glass Effect**.
 3. Position/size the panel and tune the parameters below.
 
 ## Parameters
@@ -44,7 +44,7 @@ uniforms every frame.
 
 ## Author
 
-Liquid Glass is made by **Aaronius** — [aaronius.com](https://aaronius.com).
+Glass Effect is made by **Aaronius** — [aaronius.com](https://aaronius.com).
 
 ## Building
 

@@ -1,5 +1,5 @@
 /*
-Liquid Glass filter for OBS
+Glass Effect filter for OBS
 Copyright (C) 2026 aaorn aaronius2109@gmail.com
 
 This program is free software; you can redistribute it and/or modify
